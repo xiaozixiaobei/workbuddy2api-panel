@@ -234,6 +234,12 @@ flowchart LR
 - 一个或多个已注册的 CodeBuddy 账号，用于 OAuth 登录
 - 宿主机 Go ≥ 1.22（仅从源码构建时需要）
 
+### macOS：双击启动和停止
+
+在 Finder 中双击仓库根目录的 [启动.command](启动.command)。如果缺少 `wb2api`，脚本会用 Go 从源码构建（需要 Go 1.22.5 或更高版本）；如果缺少 `config.json`，服务会生成带随机 API 密钥的本地配置。启动后会打开默认地址 `http://127.0.0.1:7863/panel/`，首次使用时从本地 `config.json` 取 `api_key`。
+
+双击 [停止.command](停止.command) 可以停止由启动脚本启动的服务。启动日志在 `data/server.log`。`config.json`、`auths/` 和 `data/` 均由 Git 忽略。
+
 ### 方式〇：GHCR 镜像（免克隆免构建）
 
 CI 会自动构建多架构镜像（`amd64` / `arm64`）并发布到 GHCR，`git clone` 之外的部署路径：
